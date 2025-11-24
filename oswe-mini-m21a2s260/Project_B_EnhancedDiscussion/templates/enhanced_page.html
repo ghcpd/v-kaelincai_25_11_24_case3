@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><title>Enhanced News</title></head>
+<body>
+  <h1>Enhanced News Detail</h1>
+  <div id="article">
+    <h2>Enhanced News Title</h2>
+    <p>This news body lists a comment box below.</p>
+  </div>
+  <div id="comments">
+    <h3>Comments</h3>
+    <div id="comment-list"></div>
+    <div id="comment-form"> <!-- simplified -->
+      <label for="comment">Leave a comment</label>
+      <textarea id="comment"></textarea>
+      <button id="submit">Submit</button>
+    </div>
+  </div>
+  <script>
+    // The page shows the comment box only when includeInsights=true
+    document.getElementById('comment-list').innerText = 'Comments available via API';
+  </script>
+</body>
+</html>

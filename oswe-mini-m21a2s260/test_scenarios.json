@@ -1,0 +1,35 @@
+{
+  "scenarios": [
+    {
+      "id": "legacy_normal",
+      "description": "Legacy page - no comments, includeInsights false",
+      "request": {"postId": "news-001", "userId": "u1", "includeInsights": false},
+      "expected": {"status": "ok", "hasComments": false}
+    },
+    {
+      "id": "enhanced_normal",
+      "description": "Enhanced call with comments and insights",
+      "request": {"postId": "news-001", "userId": "u2", "includeInsights": true},
+      "expected": {"status": "ok", "hasComments": true}
+    },
+    {
+      "id": "weak_network",
+      "description": "Weak network simulation increases latency",
+      "request": {"postId": "news-002", "userId": "u3", "includeInsights": true, "simulateLatencyMs": 1200},
+      "expected": {"status": "ok", "hasComments": true}
+    },
+    {
+      "id": "malformed_input",
+      "description": "Malformed request: postId is nested JSON and non-string fields",
+      "request": {"postId": {"id":"news-999"}, "userId": 123, "includeInsights": true},
+      "expected": {"status": "error", "errorCode": "invalid_request"}
+    },
+    {
+      "id": "hidden_vulnerability",
+      "description": "Hidden script contents or nested HTML inside comments",
+      "request": {"postId": "news-003", "userId": "u4", "includeInsights": true},
+      "payload": {"maliciousComment": "<script>alert('x')</script>", "nestedQuote": {"quote": "<div>ref <script>bad</script></div>"}},
+      "expected": {"status": "ok", "hasComments": true, "sanitized": true}
+    }
+  ]
+}
