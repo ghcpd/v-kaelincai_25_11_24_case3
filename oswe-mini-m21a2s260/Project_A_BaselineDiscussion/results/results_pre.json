@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "scenario": "legacy_normal",
+      "pass": true,
+      "latency": 3.814697265625e-06,
+      "response": {
+        "status": "ok",
+        "article": {
+          "postId": "news-001",
+          "title": "Baseline News Title",
+          "body": "This is the legacy news body. No comments displayed."
+        }
+      }
+    }
+  ]
+}
