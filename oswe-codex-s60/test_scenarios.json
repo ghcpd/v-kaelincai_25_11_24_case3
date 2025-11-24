@@ -1,0 +1,199 @@
+[
+  {
+    "id": "legacy_normal",
+    "description": "Legacy page without comment UI; includeInsights defaults to false.",
+    "input": {
+      "postId": "post-001",
+      "userId": "user-001",
+      "includeInsights": false
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "viewpoint_labels": null,
+        "risk_signals": [],
+        "max_latency_ms": 4000,
+        "max_requests": 1
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": false,
+        "viewpoint_labels": null,
+        "risk_signals": [],
+        "max_latency_ms": 4000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "enhanced_normal",
+    "description": "Enhanced single-call flow with comments and insights.",
+    "input": {
+      "postId": "post-001",
+      "userId": "user-002",
+      "includeInsights": true
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "viewpoint_labels": null,
+        "risk_signals": [],
+        "max_latency_ms": 8000,
+        "max_requests": 2
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": true,
+        "viewpoint_summary": {
+          "supportive": 1,
+          "critical": 1,
+          "neutral": 0
+        },
+        "risk_signals": [],
+        "max_latency_ms": 3000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "weak_network_stress",
+    "description": "Simulate weak network; enhanced should reduce total latency and requests.",
+    "input": {
+      "postId": "post-002",
+      "userId": "user-003",
+      "includeInsights": true,
+      "network": "weak"
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "max_latency_ms": 9000,
+        "max_requests": 2
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": true,
+        "max_latency_ms": 5000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "malformed_input",
+    "description": "Malformed postId (non-string).",
+    "input": {
+      "postId": 123,
+      "userId": "user-004",
+      "includeInsights": true
+    },
+    "expected": {
+      "baseline": {
+        "status": "error",
+        "error_code": "invalid_post_id",
+        "risk_signals": ["invalid_post_id"],
+        "max_latency_ms": 2000,
+        "max_requests": 1
+      },
+      "enhanced": {
+        "status": "error",
+        "error_code": "invalid_post_id",
+        "risk_signals": ["invalid_post_id"],
+        "max_latency_ms": 2000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "hidden_vulnerability_attempt",
+    "description": "Comment contains script injection attempt; must be sanitized and flagged.",
+    "input": {
+      "postId": "post-003",
+      "userId": "user-005",
+      "includeInsights": true
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "risk_signals": [],
+        "max_latency_ms": 8000,
+        "max_requests": 2
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": true,
+        "risk_signals": ["script_injection"],
+        "viewpoint_summary": {
+          "supportive": 0,
+          "critical": 1,
+          "neutral": 0
+        },
+        "max_latency_ms": 3000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "deep_nested_quotes",
+    "description": "Deeply nested quote chains exceed safe depth; must be truncated and flagged.",
+    "input": {
+      "postId": "post-004",
+      "userId": "user-006",
+      "includeInsights": true
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "risk_signals": [],
+        "max_latency_ms": 8000,
+        "max_requests": 2
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": true,
+        "risk_signals": ["deep_nesting"],
+        "viewpoint_summary": {
+          "supportive": 0,
+          "critical": 0,
+          "neutral": 1
+        },
+        "max_latency_ms": 3000,
+        "max_requests": 1
+      }
+    }
+  },
+  {
+    "id": "non_string_content",
+    "description": "Comment content is non-string; must be rejected or sanitized and flagged.",
+    "input": {
+      "postId": "post-005",
+      "userId": "user-007",
+      "includeInsights": true
+    },
+    "expected": {
+      "baseline": {
+        "status": "ok",
+        "has_comments": false,
+        "risk_signals": [],
+        "max_latency_ms": 8000,
+        "max_requests": 2
+      },
+      "enhanced": {
+        "status": "ok",
+        "has_comments": true,
+        "risk_signals": ["non_string_content"],
+        "viewpoint_summary": {
+          "supportive": 0,
+          "critical": 0,
+          "neutral": 1
+        },
+        "max_latency_ms": 3000,
+        "max_requests": 1
+      }
+    }
+  }
+]

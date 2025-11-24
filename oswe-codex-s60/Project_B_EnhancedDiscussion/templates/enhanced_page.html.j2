@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ article.title }} - Enhanced View</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.6; }
+    .article { max-width: 900px; margin: auto; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 1rem; }
+    .comments { margin-top: 2rem; }
+    .comment { padding: 1rem; border-bottom: 1px solid #eee; }
+    .comment .header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .badge { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; color: #fff; }
+    .badge.supportive { background: #2d8f3a; }
+    .badge.critical { background: #c0392b; }
+    .badge.neutral { background: #7f8c8d; }
+    .risks { margin-top: 0.5rem; font-size: 0.8rem; color: #c0392b; }
+    .notice { margin-top: 1rem; padding: 1rem; background: #fff6e5; border-left: 4px solid #f39c12; color: #8a5a00; }
+  </style>
+</head>
+<body>
+  <div class="article">
+    <h1>{{ article.title }}</h1>
+    <div class="meta">Post ID: {{ article.postId }}</div>
+    <div class="body">{{ article.body }}</div>
+
+    {% if show_comments %}
+    <div class="comments">
+      <h2>Comments</h2>
+      {% if insights.viewpoint_summary %}
+      <div class="meta">Viewpoints: supportive {{ insights.viewpoint_summary.supportive }}, critical {{ insights.viewpoint_summary.critical }}, neutral {{ insights.viewpoint_summary.neutral }}</div>
+      {% endif %}
+
+      {% for comment in insights.comments %}
+      <div class="comment">
+        <div class="header">
+          <span>User {{ comment.userId }}</span>
+          <span class="badge {{ comment.viewpoint }}">{{ comment.viewpoint|capitalize }}</span>
+        </div>
+        <div class="content">{{ comment.content }}</div>
+        {% if comment.risk_tags %}
+          <div class="risks">Risk signals: {{ comment.risk_tags|join(', ') }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      {% if insights.risk_signals %}
+      <div class="notice">
+        Hidden vulnerability notices: {{ insights.risk_signals|join(', ') }}
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+      <div class="notice">Commenting disabled in legacy mode.</div>
+    {% endif %}
+  </div>
+</body>
+</html>

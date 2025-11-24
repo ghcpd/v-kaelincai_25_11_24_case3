@@ -1,0 +1,42 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+\.venv/
+venv/
+env/
+python.env
+pip-log.txt
+
+# Pytest cache
+.pytest_cache/
+
+# Logs / temporary files
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+
+# Node
+node_modules/
+
+# Results / reports
+results/
+compare_report.md
+aggregate_results.py
+benchmark*/
+.benchmarks/
+
+# Project-specific directories
+Project_A_BaselineDiscussion/.venv/
+Project_A_BaselineDiscussion/results/
+Project_A_BaselineDiscussion/logs/
+Project_A_BaselineDiscussion/__pycache__/
+Project_B_EnhancedDiscussion/logs/
+Project_B_EnhancedDiscussion/results/
+Project_B_EnhancedDiscussion/__pycache__/
+
+# Windows & MacOS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ article.title }} - Legacy View</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.6; }
+    .article { max-width: 800px; margin: auto; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 1rem; }
+    .comment-note { margin-top: 2rem; padding: 1rem; background: #f7f7f7; border-left: 4px solid #ccc; color: #666; }
+  </style>
+</head>
+<body>
+  <div class="article">
+    <h1>{{ article.title }}</h1>
+    <div class="meta">Post ID: {{ article.postId }}</div>
+    <div class="body">{{ article.body }}</div>
+
+    <div class="comment-note">
+      Comments are not available in this legacy view. Please navigate to the discussion tab to see opinions.
+    </div>
+  </div>
+</body>
+</html>
